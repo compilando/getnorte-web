@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { RELEASE } from "@/lib/product";
 import type { Shot } from "@/lib/shots";
 import { AppFrame } from "./app-frame";
 import { TerminalShot } from "./terminal-screen";
@@ -89,7 +90,7 @@ export function HeroStage({
         </div>
         <span className="hidden items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-muted sm:flex">
           <span className="h-1.5 w-1.5 rounded-full bg-phosphor shadow-[0_0_8px_#B7FF52]" />
-          norte v0.3
+          norte {RELEASE.label}
         </span>
       </div>
 

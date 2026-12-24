@@ -81,7 +81,7 @@ const en = {
       os: { linux: "Linux", macos: "macOS", windows: "Windows" },
       tuiTitle: "Terminal · ntc",
       tuiBody: "The two-pane file manager for any terminal. No desktop or background service required.",
-      tuiNote: "Linux x86_64, {size}, no root, installs into ~/.cargo/bin",
+      tuiNote: "Linux x86_64, {size}, no root, installs into ~/.cargo/bin · then open a new terminal",
       guiTitle: "Window · norte-gui",
       guiBody: "The native desktop app. Each package also includes ntc and norte.",
       windowsNote: "x86_64 · first preview · unsigned, so SmartScreen will ask · installs per user, no admin",
@@ -290,14 +290,14 @@ const en = {
     notFor: "When norte is not the one for you",
     notForItems: [
       ["You need macOS binaries today.", "Far Manager's far2l and yazi ship them; on macOS norte builds from source for now."],
-      ["You want decades of battle-testing.", "Midnight Commander has them. norte is an alpha, and says so."],
+      ["You want decades of battle-testing.", "Midnight Commander has them. norte is a beta, and says so."],
       ["You like Miller columns and a big Lua ecosystem.", "That is yazi, and it is excellent at it."],
     ] as [string, string][],
     family: "Whichever you pick, you are in good company. If one of them serves you well, star it, report a bug, send a patch or just thank its maintainers: the orthodox family is still going because of them.",
   },
   news: {
     eyebrow: "New in {version}",
-    title: "What the latest alphas brought.",
+    title: "What the latest releases brought.",
     items: [
       ["A disk map you can read", "A real treemap: rectangles coloured by type, with name, size and share inside, and a legend. In the terminal too.", "Alt+Z", "gui:disk-map"],
       ["The window, polished", "Its own title bar with a Go to box, rounded panes, icons in the listing, notification cards and a remote indicator.", "ADR 0172", "gui:panes-vscode-dark"],
@@ -414,7 +414,7 @@ const en = {
   join: {
     eyebrow: "Collaborators and sponsors wanted",
     title: "Looking for people to build it with, and people to fund it.",
-    body: "norte is still an alpha. More people would mean faster code, docs, packages and testing, and sponsorship would pay for time, CI on macOS and Windows, and code signing.",
+    body: "norte is still a beta. More people would mean faster code, docs, packages and testing, and sponsorship would pay for time, CI on macOS and Windows, and code signing.",
     repo: "compilando/norte",
     repoBody: "Star it to follow along, watch it for releases, open an issue when something breaks, ask or propose in Discussions.",
     star: "Star on GitHub",
@@ -427,7 +427,7 @@ const en = {
   cta: {
     eyebrow: "Download",
     title: "Ready to point north?",
-    body: "Install the Linux alpha today, or build norte anywhere Rust runs. No account and no telemetry.",
+    body: "Install the Linux beta today, or build norte anywhere Rust runs. No account and no telemetry.",
     terminal: "Terminal · Linux x86_64",
     tui: "ntc — the file manager",
     cli: "norte — daemon, CLI, MCP",
@@ -437,16 +437,28 @@ const en = {
     source: "Build from source",
     window: "The window · one bundle, three binaries",
     packages: [
-      [".deb", "Debian · Ubuntu", "dpkg -i"],
-      [".rpm", "Fedora · openSUSE", "dnf install"],
-      [".AppImage", "Anything else", "chmod +x"],
+      [".deb", "Debian · Ubuntu", "sudo apt install ./norte_….deb"],
+      [".rpm", "Fedora · openSUSE", "sudo dnf install ./norte-….rpm"],
+      [".AppImage", "Anything else", "chmod +x · needs FUSE 2"],
     ] as [string, string, string][],
+    after: "Then open a new terminal, so the shell sees ~/.cargo/bin, and check with: ntc --version",
     windows: "Windows · first preview, unsigned",
     windowsPackages: [
       ["setup.exe", "Windows 10 · 11 x64", "installs per user, no admin"],
       [".zip", "Portable", "unzip, run norte-gui.exe"],
     ] as [string, string, string][],
     carries: "Each package carries norte and ntc with it, so a clean install always has a daemon to talk to.",
+    requires: "Needs glibc 2.35 or newer: Ubuntu 22.04, Debian 12, Fedora 36 or later. The window also needs WebKitGTK 4.1, which apt and dnf install for you. Windows 10 needs the WebView2 runtime (Windows 11 has it).",
+    sums: "Checksums (SHA256SUMS)",
+    trouble: {
+      title: "If something goes wrong",
+      items: [
+        ["“could not connect to the daemon”", "Open the window again. If it keeps saying it, run norte daemon run in a terminal: it prints what it is waiting for."],
+        ["“a daemon from another norte version is running” after an upgrade", "An old daemon is still running. Close every norte window and terminal, or run norte daemon stop, then open it again."],
+        ["ntc: command not found", "Open a new terminal, or add ~/.cargo/bin to your PATH."],
+        ["Anything else", "norte doctor says what it found and where each file lives. Paste its output in an issue."],
+      ] as [string, string][],
+    },
     platforms: "Linux x86_64, and a first Windows x86_64 preview. macOS builds from source; binaries come the day releases are built in CI.",
   },
   footer: {
@@ -571,7 +583,7 @@ const es: Copy = {
       os: { linux: "Linux", macos: "macOS", windows: "Windows" },
       tuiTitle: "Terminal · ntc",
       tuiBody: "El gestor de dos paneles para cualquier terminal. No necesita escritorio ni un servicio en segundo plano.",
-      tuiNote: "Linux x86_64, {size}, sin root, se instala en ~/.cargo/bin",
+      tuiNote: "Linux x86_64, {size}, sin root, se instala en ~/.cargo/bin · después abre una terminal nueva",
       guiTitle: "Ventana · norte-gui",
       guiBody: "La aplicación nativa de escritorio. Cada paquete incluye también ntc y norte.",
       windowsNote: "x86_64 · primera preview · sin firmar, SmartScreen preguntará · se instala por usuario, sin administrador",
@@ -779,14 +791,14 @@ const es: Copy = {
     notFor: "Cuándo norte no es para ti",
     notForItems: [
       ["Necesitas binarios para macOS hoy.", "far2l (de Far Manager) y yazi los tienen; en macOS norte, de momento, se compila desde el código."],
-      ["Quieres décadas de uso en batalla.", "Midnight Commander las tiene. norte es una alfa, y lo dice."],
+      ["Quieres décadas de uso en batalla.", "Midnight Commander las tiene. norte es una beta, y lo dice."],
       ["Te gustan las columnas Miller y un gran ecosistema en Lua.", "Eso es yazi, y lo hace de maravilla."],
     ],
     family: "Elijas el que elijas, estás en buena compañía. Si alguno te sirve bien, dale una estrella, reporta un fallo, manda un parche o simplemente da las gracias a quien lo mantiene: la familia ortodoxa sigue viva gracias a esa gente.",
   },
   news: {
     eyebrow: "Nuevo en {version}",
-    title: "Lo que han traído las últimas alfas.",
+    title: "Lo que han traído las últimas versiones.",
     items: [
       ["Un mapa de disco que se entiende", "Un treemap de verdad: rectángulos con el color de su tipo, con nombre, tamaño y porcentaje dentro, y una leyenda. También en la terminal.", "Alt+Z", "gui:disk-map"],
       ["La ventana, pulida", "Barra de título propia con una caja «Ir a», paneles redondeados, iconos en el listado, avisos en tarjetas y un indicador de remoto.", "ADR 0172", "gui:panes-vscode-dark"],
@@ -903,7 +915,7 @@ const es: Copy = {
   join: {
     eyebrow: "Se buscan colaboradores y sponsors",
     title: "Busco gente con quien construirlo, y gente que lo financie.",
-    body: "norte todavía es una alfa. Con más gente irían más rápido el código, la documentación, los paquetes y las pruebas, y el patrocinio pagaría horas, CI para macOS y Windows y la firma de código.",
+    body: "norte todavía es una beta. Con más gente irían más rápido el código, la documentación, los paquetes y las pruebas, y el patrocinio pagaría horas, CI para macOS y Windows y la firma de código.",
     repo: "compilando/norte",
     repoBody: "Dale una estrella para seguirlo, vigílalo para enterarte de cada versión, abre un issue cuando algo falle, pregunta o propón en Discussions.",
     star: "Estrella en GitHub",
@@ -916,7 +928,7 @@ const es: Copy = {
   cta: {
     eyebrow: "Descarga",
     title: "¿Listo para apuntar al norte?",
-    body: "Instala hoy la alfa para Linux, o compila norte donde corra Rust. Sin cuenta y sin telemetría.",
+    body: "Instala hoy la beta para Linux, o compila norte donde corra Rust. Sin cuenta y sin telemetría.",
     terminal: "Terminal · Linux x86_64",
     tui: "ntc — el gestor de ficheros",
     cli: "norte — daemon, CLI, MCP",
@@ -926,16 +938,28 @@ const es: Copy = {
     source: "Compilar desde el código",
     window: "La ventana · un paquete, tres binarios",
     packages: [
-      [".deb", "Debian · Ubuntu", "dpkg -i"],
-      [".rpm", "Fedora · openSUSE", "dnf install"],
-      [".AppImage", "Cualquier otra", "chmod +x"],
+      [".deb", "Debian · Ubuntu", "sudo apt install ./norte_….deb"],
+      [".rpm", "Fedora · openSUSE", "sudo dnf install ./norte-….rpm"],
+      [".AppImage", "Cualquier otra", "chmod +x · necesita FUSE 2"],
     ],
+    after: "Después abre una terminal nueva, para que el shell vea ~/.cargo/bin, y compruébalo con: ntc --version",
     windows: "Windows · primera preview, sin firmar",
     windowsPackages: [
       ["setup.exe", "Windows 10 · 11 x64", "por usuario, sin administrador"],
       [".zip", "Portable", "descomprime y abre norte-gui.exe"],
     ],
     carries: "Cada paquete lleva norte y ntc dentro, así que una instalación limpia siempre tiene un daemon con el que hablar.",
+    requires: "Necesita glibc 2.35 o posterior: Ubuntu 22.04, Debian 12, Fedora 36 o más nuevos. La ventana necesita además WebKitGTK 4.1, que apt y dnf instalan solos. Windows 10 necesita el runtime WebView2 (Windows 11 ya lo trae).",
+    sums: "Sumas de comprobación (SHA256SUMS)",
+    trouble: {
+      title: "Si algo falla",
+      items: [
+        ["«could not connect to the daemon»", "Vuelve a abrir la ventana. Si lo sigue diciendo, ejecuta norte daemon run en una terminal: dice a qué está esperando."],
+        ["«a daemon from another norte version is running» tras actualizar", "Sigue vivo un daemon antiguo. Cierra todas las ventanas y terminales de norte, o ejecuta norte daemon stop, y vuelve a abrirlo."],
+        ["ntc: command not found", "Abre una terminal nueva, o añade ~/.cargo/bin a tu PATH."],
+        ["Cualquier otra cosa", "norte doctor dice qué ha encontrado y dónde vive cada fichero. Pega su salida en un issue."],
+      ],
+    },
     platforms: "Linux x86_64 y una primera preview para Windows x86_64. En macOS se compila desde el código; los binarios llegarán el día que las versiones se construyan en CI.",
   },
   footer: {

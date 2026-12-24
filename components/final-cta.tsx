@@ -70,10 +70,23 @@ export function FinalCta({ t }: { t: Copy["cta"] }) {
                   <CopyRow key={label} label={label} command={command} t={t} />
                 ))}
               </div>
+              <p className="mt-3 font-mono text-[11px] leading-5 text-muted">{t.after}</p>
 
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <ButtonLink href={RELEASE.latest} arrow>{t.all}</ButtonLink>
                 <ButtonLink href={LINKS.source} variant="secondary">{t.source}</ButtonLink>
+              </div>
+
+              <div id="troubleshooting" className="mt-10 scroll-mt-20 rounded-xl border border-white/[0.1] bg-black/35 px-4 py-4 backdrop-blur-xl sm:px-5">
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-phosphor">{t.trouble.title}</p>
+                <dl className="mt-3 space-y-3">
+                  {t.trouble.items.map(([symptom, fix]) => (
+                    <div key={symptom}>
+                      <dt className="font-mono text-[12px] text-ink/85">{symptom}</dt>
+                      <dd className="mt-0.5 text-[13px] leading-5 text-ink/55">{fix}</dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
             </div>
 
@@ -121,6 +134,10 @@ export function FinalCta({ t }: { t: Copy["cta"] }) {
                 ))}
               </div>
               <p className="mt-5 text-[14px] leading-5 text-ink/55">{t.carries}</p>
+              <p className="mt-3 text-[13px] leading-5 text-ink/45">{t.requires}</p>
+              <a href={RELEASE.sums} className="mt-3 inline-block font-mono text-[11px] text-muted underline decoration-white/20 underline-offset-4 hover:text-phosphor">
+                {t.sums}
+              </a>
               <p className="mt-4 border-t border-white/[0.09] pt-4 font-mono text-[11px] leading-5 text-muted">{t.platforms}</p>
             </div>
           </div>

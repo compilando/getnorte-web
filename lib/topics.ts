@@ -74,7 +74,7 @@ export const TOPIC_COPY: Record<Topic, Record<Lang, TopicCopy>> = {
       ],
       faq: [
         ["Is norte free?", "Yes. It is open source: the core and frontends are AGPL-3.0, and the protocol and providers are MIT or Apache-2.0. There is no account and no telemetry."],
-        ["Which systems does it run on?", "The alpha ships Linux x86_64 binaries and a first Windows x86_64 preview (installer or ZIP, unsigned). On macOS it builds from source with Rust 1.95 or newer."],
+        ["Which systems does it run on?", "The beta ships Linux x86_64 binaries and a first Windows x86_64 preview (installer or ZIP, unsigned). On macOS it builds from source with Rust 1.95 or newer."],
         ["Can I see what an AI agent did?", "Yes. Agent operations are journaled under the agent's session, next to yours, and the timeline shows them in order."],
       ],
     },
@@ -108,7 +108,7 @@ export const TOPIC_COPY: Record<Topic, Record<Lang, TopicCopy>> = {
       ],
       faq: [
         ["¿norte es gratis?", "Sí. Es software libre: el núcleo y los frontends son AGPL-3.0, y el protocolo y los proveedores, MIT o Apache-2.0. Sin cuenta y sin telemetría."],
-        ["¿En qué sistemas funciona?", "La alfa trae binarios para Linux x86_64 y una primera preview para Windows x86_64 (instalador o ZIP, sin firmar). En macOS se compila desde el código con Rust 1.95 o posterior."],
+        ["¿En qué sistemas funciona?", "La beta trae binarios para Linux x86_64 y una primera preview para Windows x86_64 (instalador o ZIP, sin firmar). En macOS se compila desde el código con Rust 1.95 o posterior."],
         ["¿Puedo ver lo que hizo un agente de IA?", "Sí. Las operaciones de un agente quedan en el diario bajo su sesión, junto a las tuyas, y la línea de tiempo las muestra en orden."],
       ],
     },
@@ -306,7 +306,7 @@ export const TOPIC_COPY: Record<Topic, Record<Lang, TopicCopy>> = {
       faq: [
         ["Does norte work like Total Commander?", "It follows the same orthodox model — two panes, F5 to copy, F6 to move — and has a total-commander keymap preset, along with far, norton, krusader, orthodox, vim and cua."],
         ["Is there a Windows version?", "Yes, a first preview for Windows 10 and 11 x64: an installer that needs no admin, or a portable ZIP. It is unsigned for now, so SmartScreen will ask."],
-        ["Is norte stable?", "It is an alpha: interfaces and configuration may still change. Midnight Commander has decades of use behind it, and norte doesn't pretend otherwise."],
+        ["Is norte stable?", "It is a beta: interfaces and configuration may still change. Midnight Commander has decades of use behind it, and norte doesn't pretend otherwise."],
       ],
     },
     es: {
@@ -335,7 +335,7 @@ export const TOPIC_COPY: Record<Topic, Record<Lang, TopicCopy>> = {
       faq: [
         ["¿norte funciona como Total Commander?", "Sigue el mismo modelo ortodoxo —dos paneles, F5 para copiar, F6 para mover— y tiene un preset de teclado total-commander, junto a far, norton, krusader, orthodox, vim y cua."],
         ["¿Hay versión para Windows?", "Sí, una primera preview para Windows 10 y 11 x64: un instalador que no pide administrador, o un ZIP portable. De momento va sin firmar, así que SmartScreen preguntará."],
-        ["¿norte es estable?", "Es una alfa: interfaces y configuración aún pueden cambiar. Midnight Commander tiene décadas de uso detrás, y norte no lo oculta."],
+        ["¿norte es estable?", "Es una beta: interfaces y configuración aún pueden cambiar. Midnight Commander tiene décadas de uso detrás, y norte no lo oculta."],
       ],
     },
   },
@@ -378,7 +378,7 @@ export const TOPIC_COPY: Record<Topic, Record<Lang, TopicCopy>> = {
       faq: [
         ["Does norte use Midnight Commander's keys?", "By default, yes: the orthodox preset imitates mc — F3 view, F5 copy, F6 move, F7 mkdir, F8 delete, q to quit. Shift+F8 deletes permanently."],
         ["Does it run over SSH?", "Yes. ntc runs in any terminal with its core embedded: nothing to start first. The Linux installer puts it in ~/.cargo/bin without root."],
-        ["Should I replace mc with it?", "Not on faith. norte is an alpha and mc has decades of use behind it. Install it next to mc, try it on real work, and keep whichever serves you."],
+        ["Should I replace mc with it?", "Not on faith. norte is a beta and mc has decades of use behind it. Install it next to mc, try it on real work, and keep whichever serves you."],
       ],
     },
     es: {
@@ -419,7 +419,7 @@ export const TOPIC_COPY: Record<Topic, Record<Lang, TopicCopy>> = {
       faq: [
         ["¿norte usa las teclas de Midnight Commander?", "De serie, sí: el preset orthodox imita a mc —F3 ver, F5 copiar, F6 mover, F7 crear carpeta, F8 borrar, q para salir—. Shift+F8 borra sin papelera."],
         ["¿Funciona por SSH?", "Sí. ntc funciona en cualquier terminal con el núcleo dentro: nada que arrancar antes. El instalador de Linux lo deja en ~/.cargo/bin sin root."],
-        ["¿Debería cambiar mc por norte?", "No a ciegas. norte es una alfa y mc tiene décadas de uso detrás. Instálalo junto a mc, pruébalo con trabajo real y quédate con el que te sirva."],
+        ["¿Debería cambiar mc por norte?", "No a ciegas. norte es una beta y mc tiene décadas de uso detrás. Instálalo junto a mc, pruébalo con trabajo real y quédate con el que te sirva."],
       ],
     },
   },

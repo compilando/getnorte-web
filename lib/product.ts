@@ -10,7 +10,7 @@ export const SITE = "https://getnorte.dev";
 export const EMAIL = "parhelion@tutamail.com";
 
 /** Cargo.toml, `version`. */
-const VERSION = "0.3.0-alpha.16";
+const VERSION = "1.0.0-beta.1";
 /**
  * Every link names the tag. GitHub's `releases/latest` skips pre-releases, and
  * every alpha is one: there `latest/download/…` is a 404.
@@ -20,11 +20,11 @@ const DOWNLOAD = `${REPO}/releases/download/v${VERSION}`;
 
 export const RELEASE = {
   version: VERSION,
-  label: "v0.3 alpha",
+  label: "v1.0 beta",
   /** The day the release was published, as GitHub lists it. */
-  date: "2026-10-16",
+  date: "2026-12-19",
   /** crates/norte-proto/src/methods.rs, `PROTOCOL_VERSION`. */
-  protocol: "0.87.0",
+  protocol: "1.0.0",
   /** The window packages have the version in their names; the tiles point at
    *  the release page rather than guess them. */
   latest: TAG,
@@ -32,19 +32,21 @@ export const RELEASE = {
   tuiInstaller: `${DOWNLOAD}/norte-tui-installer.sh`,
   cliInstaller: `${DOWNLOAD}/norte-cli-installer.sh`,
   /** The tar.xz fetched by the terminal installer, in bytes. */
-  tuiBytes: 15_484_584,
+  tuiBytes: 15_548_692,
   /** The window's packages, as the release lists them; each carries ntc and norte too. */
   packages: [
-    { ext: ".deb", url: `${DOWNLOAD}/norte_${VERSION}_amd64.deb`, bytes: 54_324_866 },
-    { ext: ".rpm", url: `${DOWNLOAD}/norte-${VERSION}-1.x86_64.rpm`, bytes: 54_324_969 },
-    { ext: ".AppImage", url: `${DOWNLOAD}/norte_${VERSION}_amd64.AppImage`, bytes: 126_466_552 },
+    { ext: ".deb", url: `${DOWNLOAD}/norte_${VERSION}_amd64.deb`, bytes: 54_497_612 },
+    { ext: ".rpm", url: `${DOWNLOAD}/norte-${VERSION}-1.x86_64.rpm`, bytes: 54_502_714 },
+    { ext: ".AppImage", url: `${DOWNLOAD}/norte_${VERSION}_amd64.AppImage`, bytes: 126_618_104 },
   ],
   /** Windows x86_64, a first unsigned preview: the NSIS setup and the portable
    *  ZIP, each with norte-gui, norte and ntc. */
   windows: [
-    { ext: "setup.exe", url: `${DOWNLOAD}/norte_${VERSION}_x64-setup.exe`, bytes: 38_166_900 },
-    { ext: ".zip", url: `${DOWNLOAD}/norte-${VERSION}-x86_64-pc-windows-msvc.zip`, bytes: 56_481_620 },
+    { ext: "setup.exe", url: `${DOWNLOAD}/norte_${VERSION}_x64-setup.exe`, bytes: 38_259_236 },
+    { ext: ".zip", url: `${DOWNLOAD}/norte-${VERSION}-x86_64-pc-windows-msvc.zip`, bytes: 56_572_698 },
   ],
+  /** The release's checksums for every Linux asset. */
+  sums: `${DOWNLOAD}/SHA256SUMS`,
 } as const;
 
 /**
@@ -53,10 +55,10 @@ export const RELEASE = {
  * A date that moves on every deploy teaches search engines to ignore it.
  */
 export const UPDATED = {
-  home: "2026-10-18",
-  features: "2026-10-18",
-  compare: "2026-10-18",
-  topics: "2026-10-18",
+  home: "2026-12-24",
+  features: "2026-12-24",
+  compare: "2026-12-24",
+  topics: "2026-12-24",
   privacy: "2026-10-09",
 } as const;
 
