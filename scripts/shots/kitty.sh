@@ -19,6 +19,10 @@ display=${KITTY_DISPLAY:-:98}
 cols=${COLS:-132} rows=${ROWS:-38}
 # Big type, so the picture is sharp on a HiDPI screen once the page halves it.
 font_size=${FONT_SIZE:-22}
+font_options=()
+if [ -n "${KITTY_CELL_ADJUST:-}" ]; then
+	font_options=(-o "modify_font=cell_height $KITTY_CELL_ADJUST")
+fi
 settle=${SETTLE:-0.5}
 locale=C.UTF-8
 [ "$lang" = es ] && locale=es_ES.UTF-8
@@ -108,7 +112,7 @@ while IFS= read -r line || [ -n "$line" ]; do
 		# Wayland: from a desktop session kitty would open there, not on Xvfb.
 		# shellcheck disable=SC2086 # the scene's arguments are words on purpose
 		setsid env -u WAYLAND_DISPLAY KITTY_DISABLE_WAYLAND=1 LIBGL_ALWAYS_SOFTWARE=1 FONTCONFIG_FILE="$fonts" kitty --config NONE --class "$class" \
-			-o font_family="JetBrains Mono" -o font_size="$font_size" \
+			-o font_family="JetBrains Mono" -o font_size="$font_size" "${font_options[@]}" \
 			-o initial_window_width="${cols}c" -o initial_window_height="${rows}c" \
 			-o remember_window_size=no -o window_padding_width=0 \
 			-o hide_window_decorations=yes -o cursor_blink_interval=0 \
@@ -139,7 +143,8 @@ while IFS= read -r line || [ -n "$line" ]; do
 		key Enter
 		sleep 1.2
 		;;
-	type)
+	type | type-en | type-es)
+		[[ $verb == type || $verb == "type-$lang" ]] || continue
 		front
 		xdotool type --delay 40 "$arg"
 		sleep "$settle"

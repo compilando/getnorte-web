@@ -1,3 +1,4 @@
+import { Enlarge } from "./image-viewer";
 import type { ReactNode } from "react";
 import type { Extra, Lang, Scene } from "@/lib/i18n";
 import { shotSize } from "@/lib/shot-sizes";
@@ -12,7 +13,7 @@ export function Eyebrow({ children }: { children: ReactNode }) {
 
 export function H2({ children }: { children: ReactNode }) {
   return (
-    <h2 className="mt-4 max-w-5xl text-balance text-4xl font-medium leading-[1.02] tracking-[-0.055em] text-ink sm:text-6xl">
+    <h2 className="max-w-5xl text-balance text-3xl font-medium leading-[1.08] tracking-[-0.045em] text-ink sm:text-5xl">
       {children}
     </h2>
   );
@@ -28,27 +29,23 @@ export function Section({ id, children, className = "" }: { id?: string; childre
 
 /** A compact section opening: one reading column keeps the explanation attached
  * to its title instead of floating on the far side of a wide screen. */
-export function Heading({ eyebrow, title, body }: { eyebrow: ReactNode; title: ReactNode; body?: ReactNode }) {
+export function Heading({ eyebrow, title, body }: { eyebrow?: ReactNode; title: ReactNode; body?: ReactNode }) {
   return (
     <div className="max-w-5xl">
-      <Eyebrow>{eyebrow}</Eyebrow>
+      {eyebrow && <div className="mb-4"><Eyebrow>{eyebrow}</Eyebrow></div>}
       <H2>{title}</H2>
       {body && <div className="mt-5 max-w-3xl text-lg leading-8 text-ink/65">{body}</div>}
     </div>
   );
 }
 
-/** Numbered points, a title and a sentence each. */
 export function Points({ items }: { items: [string, string][] }) {
   return (
     <div className="space-y-6">
-      {items.map(([title, body], i) => (
-        <div key={title} className="flex gap-5 border-t border-line pt-6">
-          <span className="font-mono text-[12px] text-phosphor">{String(i + 1).padStart(2, "0")}</span>
-          <div>
-            <h3 className="text-lg font-medium tracking-[-0.025em] text-ink">{title}</h3>
-            <p className="mt-2 max-w-md text-[15px] leading-6 text-muted">{body}</p>
-          </div>
+      {items.map(([title, body]) => (
+        <div key={title} className="border-t border-line pt-6">
+          <h3 className="text-lg font-medium tracking-[-0.025em] text-ink">{title}</h3>
+          <p className="mt-2 max-w-xl text-[15px] leading-6 text-muted">{body}</p>
         </div>
       ))}
     </div>
@@ -75,14 +72,22 @@ export function MoreLink({ href, children }: { href: string; children: ReactNode
 export function capturesFor(lang: Lang) {
   const screen = (scene: Scene | Extra, label: string) => {
     const s = tuiShot(lang, scene);
-    return s ? <TerminalShot shot={s} cols={COLS} label={label} /> : null;
+    return s ? (
+      <Enlarge src={s.src} title={label}>
+        <TerminalShot shot={s} cols={COLS} label={label} />
+      </Enlarge>
+    ) : null;
   };
   const shot = (ref: string, label: string) => {
     const [kind, name] = ref.split(":");
     if (kind === "tui") return screen(name as Scene | Extra, label);
     const src = guiShot(lang, name);
-    // eslint-disable-next-line @next/next/no-img-element -- a capture, served as-is
-    return src ? <img src={src} alt={label} {...shotSize(src)} loading="lazy" className="block w-full" /> : null;
+    return src ? (
+      <Enlarge src={src} title={label}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- a capture, served as-is */}
+        <img src={src} alt={label} {...shotSize(src)} loading="lazy" className="block w-full" />
+      </Enlarge>
+    ) : null;
   };
   return { screen, shot };
 }

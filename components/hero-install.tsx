@@ -94,28 +94,25 @@ function PackageLinks({ os }: { os: "linux" | "windows" }) {
 /**
  * The hero's install box: the command for the visitor's system, ready to copy.
  * The server renders Linux, where the binaries are; the browser then switches
- * to what it detects, and the tabs let anyone pick another. Behind the hero's
- * "Install on Linux" it stays on Linux: that is what was asked for.
+ * to what it detects, and the tabs let anyone pick another.
  */
 export function HeroInstall({
   t,
   docs,
   docsLabel,
-  detect: detectOs = true,
 }: {
   t: Copy["hero"]["install"];
   docs: string;
   docsLabel: string;
-  detect?: boolean;
 }) {
   const [os, setOs] = useState<Os>("linux");
   useEffect(() => {
-    if (detectOs) setOs(detect());
-  }, [detectOs]);
+    setOs(detect());
+  }, []);
 
   return (
     <div>
-      <div className="flex items-center gap-1" role="group" aria-label={t.label}>
+      <div className="flex flex-wrap items-center gap-1" role="group" aria-label={t.label}>
         {(["linux", "macos", "windows"] as const).map((o) => (
           <button
             key={o}

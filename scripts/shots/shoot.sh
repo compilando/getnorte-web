@@ -101,7 +101,7 @@ shoot_kitty() {
 	for lang in "${langs[@]}"; do
 		mkdir -p "$kitty_out/$lang"
 		# Every scene the terminal's screens come from, servers and all.
-		for scene in tour grant daemon sftp archive compare jump agent; do
+		for scene in tour grant daemon sftp archive compare jump agent assistant; do
 			echo "== kitty $scene ($lang)"
 			"$here/demo-tree.sh" "$home"
 			rm -rf "$work/kitty"

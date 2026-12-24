@@ -17,7 +17,7 @@ const TARGETS: Record<string, string> = {
 export function Join({ t, contributing }: { t: Copy["join"]; contributing: string }) {
   return (
     <Section id="join" className="border-t border-line/60">
-      <Heading eyebrow={t.eyebrow} title={t.title} body={t.body} />
+      <Heading title={t.title} body={t.body} />
 
       <div className="mt-10 grid grid-cols-1 gap-3 lg:grid-cols-[1.1fr_.9fr_.9fr]">
         <a

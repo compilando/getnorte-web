@@ -2,11 +2,12 @@ import { COPY, fill, type Lang } from "@/lib/i18n";
 import { COMMANDS, LINKS, RELEASE } from "@/lib/product";
 import { COLS, guiShot, type Shot, tuiShot } from "@/lib/shots";
 import { AppFrame } from "./app-frame";
-import { capturesFor, Eyebrow, Heading, MoreLink, Points, Section } from "./blocks";
+import { capturesFor, Eyebrow, H2, Heading, MoreLink, Points, Section } from "./blocks";
 import { CoreDiagram } from "./core-diagram";
 import { CopyRow, FinalCta } from "./final-cta";
 import { Footer } from "./footer";
 import { GalleryTabs } from "./gallery-tabs";
+import { ImageViewer } from "./image-viewer";
 import { breadcrumbs, JsonLd, softwareApp } from "./json-ld";
 import { Nav } from "./nav";
 import { ThemesSection } from "./themes-section";
@@ -32,7 +33,7 @@ export function FeaturesPage({ lang }: { lang: Lang }) {
   const featured = t.news.items.filter((item) => item[3]);
   const plain = t.news.items.filter((item) => !item[3]);
 
-  return (
+  const page = (
     <main className="min-h-screen overflow-x-clip bg-night text-ink">
       <JsonLd data={softwareApp(f.description, lang)} />
       <JsonLd data={breadcrumbs(home, f.eyebrow, t.paths.features)} />
@@ -63,8 +64,7 @@ export function FeaturesPage({ lang }: { lang: Lang }) {
       </section>
 
       <Section id="tour" className="border-t border-line/60">
-        <Eyebrow>{t.tour.eyebrow}</Eyebrow>
-        <h2 className="mt-5 max-w-4xl text-balance text-4xl font-medium leading-[1.02] tracking-[-0.055em] text-ink sm:text-6xl">{t.tour.title}</h2>
+        <H2>{t.tour.title}</H2>
         <div className="mt-8">
           <Tour steps={steps} screens={screens} cols={COLS} />
         </div>
@@ -76,7 +76,7 @@ export function FeaturesPage({ lang }: { lang: Lang }) {
       </Section>
 
       <Section id="remotes" className="border-t border-line/60">
-        <Heading eyebrow={t.remotes.eyebrow} title={t.remotes.title} body={t.remotes.body} />
+        <Heading title={t.remotes.title} body={t.remotes.body} />
         <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 md:grid-cols-2">
           {t.remotes.tiles.map(([scene, tag, caption]) => (
             <figure key={scene} className="rise">
@@ -91,7 +91,7 @@ export function FeaturesPage({ lang }: { lang: Lang }) {
       </Section>
 
       <Section id="core" className="border-t border-line/60">
-        <Heading eyebrow={t.core.eyebrow} title={t.core.title} body={t.core.body} />
+        <Heading title={t.core.title} body={t.core.body} />
         <div className="page-grid rise mt-10 rounded-2xl border border-white/[0.09] bg-surface/60 p-4 sm:p-8">
           <CoreDiagram t={t.core} />
         </div>
@@ -156,8 +156,8 @@ export function FeaturesPage({ lang }: { lang: Lang }) {
           ))}
         </div>
         <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {plain.map(([title, body, tag]) => (
-            <article key={title} className="rise relative overflow-hidden rounded-2xl border border-white/[0.09] bg-surface p-6">
+          {plain.map(([title, body, tag, , anchor]) => (
+            <article key={title} id={anchor} className="rise relative scroll-mt-24 overflow-hidden rounded-2xl border border-white/[0.09] bg-surface p-6">
               <p className="font-mono text-[12px] text-phosphor">{tag}</p>
               <h3 className="mt-6 text-xl font-medium tracking-[-0.03em] text-ink">{title}</h3>
               <p className="mt-3 text-[15px] leading-6 text-muted">{body}</p>
@@ -170,4 +170,5 @@ export function FeaturesPage({ lang }: { lang: Lang }) {
       <Footer t={t.footer} home={home} base={home} guides={guidesFor(lang)} />
     </main>
   );
+  return <ImageViewer labels={t.viewer}>{page}</ImageViewer>;
 }

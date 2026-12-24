@@ -1,5 +1,6 @@
 "use client";
 
+import { Enlarge } from "./image-viewer";
 import { useState } from "react";
 import { useAfterPaint } from "@/lib/after-paint";
 import { shotSize } from "@/lib/shot-sizes";
@@ -50,12 +51,14 @@ export function GalleryTabs({
         {shown.map((item) => (
           <figure key={`${shownMode}-${item.caption}`} className="animate-[fadein_.35s_ease]">
             <div className="overflow-hidden rounded-lg border border-white/[0.1] transition hover:border-phosphor/40">
-              {shownMode === "terminal" && item.screen ? (
-                <TerminalShot shot={item.screen} cols={cols} label={item.caption} />
-              ) : (
-                // eslint-disable-next-line @next/next/no-img-element -- a capture, served as-is
-                <img src={item.src ?? ""} alt={item.caption} {...shotSize(item.src ?? "")} loading="lazy" className="block w-full" />
-              )}
+              <Enlarge src={shownMode === "terminal" ? item.screen?.src : item.src} title={item.caption}>
+                {shownMode === "terminal" && item.screen ? (
+                  <TerminalShot shot={item.screen} cols={cols} label={item.caption} />
+                ) : (
+                  // eslint-disable-next-line @next/next/no-img-element -- a capture, served as-is
+                  <img src={item.src ?? ""} alt={item.caption} {...shotSize(item.src ?? "")} loading="lazy" className="block w-full" />
+                )}
+              </Enlarge>
             </div>
             <figcaption className="mt-2 font-mono text-[12px] text-muted">{item.caption}</figcaption>
           </figure>

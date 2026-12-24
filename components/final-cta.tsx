@@ -52,8 +52,7 @@ export function FinalCta({ t }: { t: Copy["cta"] }) {
         <div className="page-grid absolute inset-0 opacity-30 [mask-image:linear-gradient(to_right,black,transparent)]" />
 
         <div className="relative mx-auto max-w-[1340px]">
-          <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-phosphor">{t.eyebrow}</p>
-          <h2 className="mt-7 max-w-5xl text-balance text-5xl font-medium leading-[.9] tracking-[-0.075em] text-ink sm:text-8xl lg:text-[112px]">
+          <h2 className="max-w-5xl text-balance text-4xl font-medium leading-tight tracking-[-0.055em] text-ink sm:text-6xl">
             {t.title}
           </h2>
 

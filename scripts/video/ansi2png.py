@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Render a tmux `capture-pane -e` .ansi dump to a PNG inside a window frame.
 
-Used by make-hero.py for the hero film, and on its own for the README's
-terminal captures: ansi2png.py <in.ansi> <out.png>. Needs Pillow, JetBrains
-Mono (Nerd Font) and Noto Color Emoji.
+Usage: ansi2png.py <in.ansi> <out.png>. Needs Pillow, JetBrains Mono (Nerd Font)
+and Noto Color Emoji.
 """
 import functools
 import re

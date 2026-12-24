@@ -3,7 +3,7 @@ import { themeViews } from "@/lib/shots";
 import { Heading, Section } from "./blocks";
 import { ThemePicker } from "./theme-picker";
 
-/** The themes, on the home page and on /features: the same section, the same picker. */
+/** Full gallery on the features page. The home page previews themes directly in the hero. */
 export function ThemesSection({ lang }: { lang: Lang }) {
   const t = COPY[lang];
   const th = t.themes;
@@ -18,7 +18,7 @@ export function ThemesSection({ lang }: { lang: Lang }) {
 
   return (
     <Section id="themes" className="border-t border-line/60">
-      <Heading eyebrow={th.eyebrow} title={th.title} body={th.body} />
+      <Heading title={th.title} body={th.body} />
       <div className="mt-10">
         <ThemePicker
           themes={themes}

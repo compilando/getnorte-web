@@ -1,5 +1,6 @@
 "use client";
 
+import { Enlarge } from "./image-viewer";
 import { useState } from "react";
 import type { Shot } from "@/lib/shots";
 import { AppFrame } from "./app-frame";
@@ -8,9 +9,7 @@ import { TerminalShot } from "./terminal-screen";
 type Step = { scene: string; kicker: string; title: string; body: string; keys: string[] };
 
 /**
- * A compact, user-controlled tour. Four clear choices replace six viewport-
- * height scroll steps, so visitors can scan the whole story without losing
- * their place or fighting an observer-controlled screenshot.
+ * The full keyboard tour lives on the features page.
  */
 export function Tour({ steps, screens, cols }: { steps: Step[]; screens: Record<string, Shot | null>; cols: number }) {
   const shown = steps.filter((step) => screens[step.scene]);
@@ -54,7 +53,9 @@ export function Tour({ steps, screens, cols }: { steps: Step[]; screens: Record<
       <div>
         <AppFrame title={`ada@norte — ${step.kicker}`}>
           <div key={step.scene} className="animate-[fadein_.25s_ease]">
-            <TerminalShot shot={shot} cols={cols} label={step.title} lazy={false} />
+            <Enlarge src={shot.src} title={step.title}>
+              <TerminalShot shot={shot} cols={cols} label={step.title} lazy={false} />
+            </Enlarge>
           </div>
         </AppFrame>
         <div className="mt-5">

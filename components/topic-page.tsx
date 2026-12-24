@@ -8,6 +8,7 @@ import { CompareTable, NotFor } from "./compare-table";
 import { CopyRow, FinalCta } from "./final-cta";
 import { Footer } from "./footer";
 import { HeroInstall } from "./hero-install";
+import { ImageViewer } from "./image-viewer";
 import { breadcrumbs, faqPage, JsonLd, softwareApp } from "./json-ld";
 import { Nav } from "./nav";
 
@@ -33,7 +34,7 @@ export function TopicPage({ topic, lang }: { topic: Topic; lang: Lang }) {
 
   const { shot } = capturesFor(lang);
 
-  return (
+  const page = (
     <main className="min-h-screen overflow-x-clip bg-night text-ink">
       <JsonLd data={softwareApp(c.description, lang)} />
       <JsonLd data={faqPage(c.faq)} />
@@ -137,4 +138,5 @@ export function TopicPage({ topic, lang }: { topic: Topic; lang: Lang }) {
       <Footer t={t.footer} home={home} base={home} guides={guidesFor(lang)} />
     </main>
   );
+  return <ImageViewer labels={t.viewer}>{page}</ImageViewer>;
 }

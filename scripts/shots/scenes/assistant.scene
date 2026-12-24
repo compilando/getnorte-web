@@ -1,0 +1,38 @@
+# Open the built-in assistant with a local provider. Leave the prompt
+# in the input field: this scene never sends a message or needs a model.
+sh printf '\n[ai]\nenabled = true\nchat_provider = "local"\n[ai.providers.local]\nkind = "ollama"\nmodel = "local"\n' >>.config/norte/norte.toml
+sh mkdir -p Tromso/Downloads Tromso/Photos/{Bergen,Oslo,Lofoten} && cp -p Downloads/wallpaper-pack.zip Tromso/Downloads/viaje.zip && cp -p Documents/{budget.ods,expenses.xlsx,invoice-2026-09.pdf} Tromso/Downloads/
+wait 1
+run Tromso/Downloads
+keys Tab Home
+open
+keys Home Down Down
+open
+keys Tab End
+keys C-p
+type layout.assistant
+keys Enter
+wait 1
+type-es Extrae viaje.zip en @2
+type-en Extract viaje.zip into @2
+keys space
+shot assistant
+# The other two requests use the same demo home, with its invoices and downloads.
+session invoices
+run Documents
+keys C-p
+type layout.assistant
+keys Enter
+wait 1
+type-es Fecha y total de cada factura
+type-en List invoice dates and totals
+shot assistant-invoices
+session space
+run Downloads
+keys C-p
+type layout.assistant
+keys Enter
+wait 1
+type-es Lista los tres ficheros que más ocupan
+type-en List the three largest files
+shot assistant-space

@@ -3,21 +3,16 @@
 import { track } from "@vercel/analytics";
 import { useState } from "react";
 import type { Copy } from "@/lib/i18n";
-import { LINKS, RELEASE } from "@/lib/product";
+import { LINKS } from "@/lib/product";
 import { DEMO_EVENT } from "./hero-stage";
 import { HeroInstall } from "./hero-install";
 
-/**
- * The hero's two actions and what is true about them: Linux has binaries,
- * Windows a first preview, macOS builds from source. The commands and packages wait behind
- * the install button, so the first screen says what norte is before how.
- */
-export function HeroCta({ t }: { t: Copy["hero"] }) {
+export function HeroCta({ t, hasDemo }: { t: Copy["hero"]; hasDemo: boolean }) {
   const [open, setOpen] = useState(false);
 
   return (
     <div>
-      <div className="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
         <button
           type="button"
           aria-expanded={open}
@@ -26,36 +21,29 @@ export function HeroCta({ t }: { t: Copy["hero"] }) {
             setOpen((o) => !o);
             if (!open) track("install_open", { from: "hero" });
           }}
-          className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-phosphor bg-phosphor px-6 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#0a1008] transition duration-200 hover:-translate-y-0.5 hover:bg-[#c6ff74] hover:shadow-glow"
+          className="inline-flex h-11 items-center gap-2 rounded-md bg-[var(--hero-accent)] px-4 text-sm font-semibold text-night transition hover:brightness-110 sm:px-5 sm:text-base"
         >
           {t.cta.install}
-          <span className={`transition-transform ${open ? "rotate-180" : ""}`} aria-hidden>
-            ↓
-          </span>
+          <span className={open ? "rotate-180" : ""} aria-hidden>↓</span>
         </button>
-        <a
-          href="#stage"
-          onClick={() => {
-            window.dispatchEvent(new CustomEvent(DEMO_EVENT));
-            track("demo_play", { from: "hero" });
-          }}
-          className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-line bg-night/45 px-6 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-ink backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:border-muted/70 hover:bg-elevated/80"
-        >
-          <span className="text-phosphor" aria-hidden>
-            ▶
-          </span>
-          {t.cta.demo}
-        </a>
+        {hasDemo && (
+          <button
+            type="button"
+            aria-controls="stage"
+            onClick={() => {
+              window.dispatchEvent(new CustomEvent(DEMO_EVENT));
+              track("demo_play", { from: "hero" });
+            }}
+            className="inline-flex h-11 items-center gap-2 text-sm font-medium hover:text-[color:var(--hero-accent)] sm:text-base"
+          >
+            <span className="text-[11px] text-[color:var(--hero-accent)]" aria-hidden>▶</span>
+            {t.cta.demo}
+          </button>
+        )}
       </div>
-
-      <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[12px] text-ink/80">
-        <span className="h-1.5 w-1.5 rounded-full bg-phosphor shadow-[0_0_9px_#B7FF52]" />
-        v{RELEASE.version}
-        <span className="text-line">·</span>
-        {t.cta.available}
-      </p>
-      <div id="hero-install" hidden={!open} className="mt-5 border-t border-white/[0.09] pt-5">
-        <HeroInstall t={t.install} docs={LINKS.readme} docsLabel={t.secondary} detect={false} />
+      <p className="mt-4 text-pretty text-[13px] leading-5 text-muted">{t.cta.available}</p>
+      <div id="hero-install" hidden={!open} className="mt-5 border-t border-line pt-5">
+        <HeroInstall t={t.install} docs={LINKS.readme} docsLabel={t.secondary} />
       </div>
     </div>
   );

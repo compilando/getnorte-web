@@ -65,10 +65,6 @@ body {
   background-image: url("/noise.webp");
 }
 
-.mask-fade-x {
-  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
-}
-
 .mask-fade-y {
   mask-image: linear-gradient(180deg, black 0%, black 72%, transparent);
 }
@@ -110,6 +106,10 @@ body {
 
 .text-balance {
   text-wrap: balance;
+}
+
+html:has(#hero-theme-settings[open], #image-viewer[open]) {
+  overflow: hidden;
 }
 
 /* A captured terminal screen. The font is sized from the container's width so
@@ -181,11 +181,6 @@ body {
   animation: wire-flow 1.6s linear infinite;
 }
 
-@keyframes step-progress {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
 @keyframes wire-flow {
   to { stroke-dashoffset: -34; }
 }
@@ -200,19 +195,7 @@ body {
   100% { transform: translateX(280%); }
 }
 
-@keyframes marquee {
-  to { transform: translateX(-50%); }
-}
-
-.marquee {
-  animation: marquee 60s linear infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .marquee {
-    animation: none !important;
-  }
-
   html {
     scroll-behavior: auto;
   }

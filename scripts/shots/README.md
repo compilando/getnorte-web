@@ -24,6 +24,11 @@ Needs `bwrap`, `tmux`, `magick`, `zip`, `zstd`, `rclone`, `sshd`; for the
 window also `Xvfb`, `xdotool`, `ffmpeg`; for the terminal in kitty, `kitty`
 and the JetBrains Mono font.
 
+The assistant scene uses `type-en` and `type-es` to leave localized
+requests in the input field without submitting them. It only runs in kitty.
+If kitty produces 2377×1521 instead of the expected 2377×1483, use
+`KITTY_CELL_ADJUST=-1px` to reduce each of the 38 rows by one pixel.
+
 **Two clients on one daemon.** `sh <cmd>` runs a daemon or a server as ada in
 the background, and `session <name>` points the steps after it at a second
 tmux session, where a `run` starts a second `ntc`. Every sandbox of a scene

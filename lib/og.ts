@@ -15,7 +15,7 @@ function cardsFor(lang: Lang): [string, Card][] {
     return [`${topic}-${lang}`, { eyebrow: c.label, title: c.h1 }];
   });
   return [
-    [`home-${lang}`, { eyebrow: t.hero.eyebrow, title: t.hero.title.join(" ") }],
+    [`home-${lang}`, { eyebrow: t.hero.eyebrow, title: t.hero.title }],
     [`features-${lang}`, { eyebrow: t.features.eyebrow, title: t.features.h1 }],
     [`compare-${lang}`, { eyebrow: t.nav.links.find(([, href]) => href === t.paths.compare)?.[0] ?? t.compare.eyebrow, title: t.comparePage.title }],
     ...topics,
