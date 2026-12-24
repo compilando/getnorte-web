@@ -10,7 +10,7 @@ export const SITE = "https://getnorte.dev";
 export const EMAIL = "parhelion@tutamail.com";
 
 /** Cargo.toml, `version`. */
-const VERSION = "1.0.0-beta.3";
+const VERSION = "1.0.0-beta.4";
 /**
  * Every link names the tag. GitHub's `releases/latest` skips pre-releases, and
  * every alpha is one: there `latest/download/…` is a 404.
@@ -32,18 +32,18 @@ export const RELEASE = {
   tuiInstaller: `${DOWNLOAD}/norte-tui-installer.sh`,
   cliInstaller: `${DOWNLOAD}/norte-cli-installer.sh`,
   /** The tar.xz fetched by the terminal installer, in bytes. */
-  tuiBytes: 17_324_844,
+  tuiBytes: 17_317_508,
   /** The window's packages, as the release lists them; each carries ntc and norte too. */
   packages: [
-    { ext: ".deb", url: `${DOWNLOAD}/norte_${VERSION}_amd64.deb`, bytes: 60_369_076 },
-    { ext: ".rpm", url: `${DOWNLOAD}/norte-${VERSION}-1.x86_64.rpm`, bytes: 60_370_582 },
-    { ext: ".AppImage", url: `${DOWNLOAD}/norte_${VERSION}_amd64.AppImage`, bytes: 131_815_928 },
+    { ext: ".deb", url: `${DOWNLOAD}/norte_${VERSION}_amd64.deb`, bytes: 60_373_766 },
+    { ext: ".rpm", url: `${DOWNLOAD}/norte-${VERSION}-1.x86_64.rpm`, bytes: 60_377_847 },
+    { ext: ".AppImage", url: `${DOWNLOAD}/norte_${VERSION}_amd64.AppImage`, bytes: 131_832_312 },
   ],
   /** Windows x86_64, a first unsigned preview: the NSIS setup and the portable
    *  ZIP, each with norte-gui, norte and ntc. */
   windows: [
-    { ext: "setup.exe", url: `${DOWNLOAD}/norte_${VERSION}_x64-setup.exe`, bytes: 41_018_763 },
-    { ext: ".zip", url: `${DOWNLOAD}/norte-${VERSION}-x86_64-pc-windows-msvc.zip`, bytes: 60_531_644 },
+    { ext: "setup.exe", url: `${DOWNLOAD}/norte_${VERSION}_x64-setup.exe`, bytes: 41_046_491 },
+    { ext: ".zip", url: `${DOWNLOAD}/norte-${VERSION}-x86_64-pc-windows-msvc.zip`, bytes: 60_561_273 },
   ],
   /** The release's checksums for every Linux asset. */
   sums: `${DOWNLOAD}/SHA256SUMS`,
