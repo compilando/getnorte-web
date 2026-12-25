@@ -10,7 +10,7 @@ export const SITE = "https://getnorte.dev";
 export const EMAIL = "parhelion@tutamail.com";
 
 /** Cargo.toml, `version`. */
-const VERSION = "1.0.0-beta.4";
+const VERSION = "1.0.0-beta.5";
 /**
  * Every link names the tag. GitHub's `releases/latest` skips pre-releases, and
  * every alpha is one: there `latest/download/…` is a 404.
@@ -22,7 +22,7 @@ export const RELEASE = {
   version: VERSION,
   label: "v1.0 beta",
   /** The day the release was published, as GitHub lists it. */
-  date: "2026-12-24",
+  date: "2026-12-25",
   /** crates/norte-proto/src/methods.rs, `PROTOCOL_VERSION`. */
   protocol: "1.2.0",
   /** The window packages have the version in their names; the tiles point at
@@ -32,18 +32,18 @@ export const RELEASE = {
   tuiInstaller: `${DOWNLOAD}/norte-tui-installer.sh`,
   cliInstaller: `${DOWNLOAD}/norte-cli-installer.sh`,
   /** The tar.xz fetched by the terminal installer, in bytes. */
-  tuiBytes: 17_317_508,
+  tuiBytes: 17_321_108,
   /** The window's packages, as the release lists them; each carries ntc and norte too. */
   packages: [
-    { ext: ".deb", url: `${DOWNLOAD}/norte_${VERSION}_amd64.deb`, bytes: 60_373_766 },
-    { ext: ".rpm", url: `${DOWNLOAD}/norte-${VERSION}-1.x86_64.rpm`, bytes: 60_377_847 },
-    { ext: ".AppImage", url: `${DOWNLOAD}/norte_${VERSION}_amd64.AppImage`, bytes: 131_832_312 },
+    { ext: ".deb", url: `${DOWNLOAD}/norte_${VERSION}_amd64.deb`, bytes: 60_384_926 },
+    { ext: ".rpm", url: `${DOWNLOAD}/norte-${VERSION}-1.x86_64.rpm`, bytes: 60_389_860 },
+    { ext: ".AppImage", url: `${DOWNLOAD}/norte_${VERSION}_amd64.AppImage`, bytes: 131_799_544 },
   ],
   /** Windows x86_64, a first unsigned preview: the NSIS setup and the portable
    *  ZIP, each with norte-gui, norte and ntc. */
   windows: [
-    { ext: "setup.exe", url: `${DOWNLOAD}/norte_${VERSION}_x64-setup.exe`, bytes: 41_046_491 },
-    { ext: ".zip", url: `${DOWNLOAD}/norte-${VERSION}-x86_64-pc-windows-msvc.zip`, bytes: 60_561_273 },
+    { ext: "setup.exe", url: `${DOWNLOAD}/norte_${VERSION}_x64-setup.exe`, bytes: 41_033_229 },
+    { ext: ".zip", url: `${DOWNLOAD}/norte-${VERSION}-x86_64-pc-windows-msvc.zip`, bytes: 60_551_627 },
   ],
   /** The release's checksums for every Linux asset. */
   sums: `${DOWNLOAD}/SHA256SUMS`,
